@@ -9,8 +9,8 @@ description: YAML Fleet Specを検査し、論理エージェント、タスク�
 
 ## 入力
 
-- Fleet YAMLの絶対path。`fleet.harness/v3`で、各memberに役割と分離した`runtime.product`、`runtime.command`、`runtime.model`、`runtime.effort`、`runtime.fallback`を持つ。`spec.view_profile`は任意のViewProfile絶対pathで、省略時はHerdr pluginの既定値を使う。相対path、`~`、環境変数による省略は受理しない。
-- `agent-roles`が書き出した検査済みRole Catalog JSONの絶対path。役割の本文はFleet内に定義せず、このCatalogから解決する。
+- Fleet YAMLの絶対path。`fleet.harness/v3`で、各memberに役割と分離した`runtime.product`、`runtime.command`、`runtime.model`、`runtime.effort`、`runtime.fallback`を持つ。`spec.view_profile`は任意のViewProfile絶対pathで、省略時は表示を担う側の既定値を使う。相対path、`~`、環境変数による省略は受理しない。
+- 検査済みRole Catalog JSONの絶対path。各`role_ref`が指す役割の本文を持つ。役割の本文はFleet内に定義せず、このCatalogから解決する。
 - Core DBの絶対path（`--db`）。
 
 ## 判断基準
@@ -58,7 +58,7 @@ CLIは`../../core/scripts/fleet-control --db <Core DBの絶対path> <操作>`で
 - `validate_fleet.py`またはCore CLIが終了code非0を返した。拒否理由をそのまま返し、状態を変えない。
 - `task.assign`が未受理の依存を示して拒否した。
 - 配送状態が`unknown`のまま受領を確認できない。再送せず、managerへ報告する。
-- 実行環境や表示の操作が必要になった。`agent-fleet-herdr`を別途使い、Fleet YAMLの絶対pathを統合入口へ渡す。
+- 実行環境や表示の操作が必要になった。この入口の範囲の外として、Fleet YAMLの絶対pathと検査済みFleet JSONを返す。
 
 止まるときは、実行した操作、CLIの`error`、変えていない状態、再開に必要な修正を返す。
 
